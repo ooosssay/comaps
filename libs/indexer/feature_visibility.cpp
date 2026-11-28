@@ -142,6 +142,12 @@ bool TypeAlwaysExists(uint32_t type, GeomType geomType = GeomType::Undefined)
     return true;
 
   uint8_t const typeLevel = ftype::GetLevel(type);
+  
+    // TIGER address points: indexed for search and reverse geocoding, never drawn.
+  static uint32_t const tigerAddr = cl.GetTypeByPath({"building", "address", "tiger"});
+  if ((geomType == GeomType::Point || geomType == GeomType::Undefined) && type == tigerAddr)
+    return scales::GetUpperScale();
+
   ftype::TruncValue(type, 1);
 
   if (geomType != GeomType::Line)

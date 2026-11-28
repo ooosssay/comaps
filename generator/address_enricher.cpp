@@ -52,7 +52,8 @@ std::string DebugPrint(AddressEnricher::Stats const & s)
 AddressEnricher::AddressEnricher()
 {
   auto const & cl = classif();
-  m_addrType = cl.GetTypeByPath({"building", "address"});
+  // Not plain building-address: TIGER points must be indexed (search, geocoder) but never drawn.
+  m_addrType = cl.GetTypeByPath({"building", "address", "tiger"});
 
   m_interpolType[InterpolType::Odd] = cl.GetTypeByPath({"addr:interpolation", "odd"});
   m_interpolType[InterpolType::Even] = cl.GetTypeByPath({"addr:interpolation", "even"});
